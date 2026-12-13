@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide Collaborateur Shopify — Accès Thèmes</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #556070;
+      --accent: #008060;
+      --accent-soft: #e6f4f0;
+      --border: #e2e8f0;
+      --warn-bg: #fff9eb;
+      --warn-border: #f3c669;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .step-content h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .path {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .check {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 600px) {
+      .step {
+        flex-direction: column;
+        gap: 12px;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Guide Client • Shopify Collaborateur</span>
+      <h1>Comment m'accorder l'accès Collaborateur limité aux thèmes</h1>
+      <p class="subtitle">
+        Suivez ces étapes simples pour me permettre d'inspecter et de corriger votre thème Shopify en toute sécurité, sans partager votre mot de passe.
+      </p>
+    </header>
+
+    <div class="notice">
+      <strong>Sécurité &amp; confidentialité :</strong> Ne partagez jamais votre mot de passe. Un accès collaborateur limité aux thèmes permet d'intervenir uniquement sur l'interface/le thème de votre boutique, et vous pouvez révoquer l'accès à tout moment.
+    </div>
+
+    <main class="steps">
+      <section class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h2>Me communiquer l'adresse de votre boutique</h2>
+          <p>
+            Envoyez-moi l'URL de votre boutique au format <strong>.myshopify.com</strong> (ainsi que le lien de la page produit concernée et votre code de demande collaborateur si votre boutique en utilise un).
+          </p>
+          <span class="path">Exemple : votre-boutique.myshopify.com</span>
+          <div class="check">✓ Vérification : Je peux alors envoyer la demande d'accès collaborateur vers votre boutique.</div>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h2>Ouvrir les paramètres Utilisateurs dans votre admin Shopify</h2>
+          <p>
+            Connectez-vous à l'administration de votre boutique Shopify, cliquez en bas à gauche sur <strong>Paramètres</strong>, puis ouvrez la section <strong>Utilisateurs</strong>.
+          </p>
+          <span class="path">Admin Shopify &gt; Paramètres &gt; Utilisateurs</span>
+          <div class="check">✓ Vérification : Vous voyez la liste des membres, collaborateurs et demandes d'accès.</div>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h2>Accepter la demande et limiter l'accès aux thèmes</h2>
+          <p>
+            Sélectionnez ma demande d'accès collaborateur, cochez uniquement les autorisations nécessaires pour la <strong>Boutique en ligne / Thèmes</strong> (sans accès inutile aux données sensibles ou à la facturation), puis validez.
+          </p>
+          <span class="path">Boutique en ligne / Thèmes uniquement &gt; Approuver la demande</span>
+          <div class="check">✓ Vérification : Mon compte collaborateur apparaît comme actif et je peux démarrer le diagnostic sur le thème.</div>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h2>Révoquer l'accès une fois la prestation terminée</h2>
+          <p>
+            Une fois le bug corrigé et la commande livrée, vous pouvez conserver ou retirer l'accès collaborateur à tout moment depuis la fiche utilisateur.
+          </p>
+          <span class="path">Paramètres &gt; Utilisateurs &gt; Sélectionner le collaborateur &gt; Supprimer / Révoquer</span>
+          <div class="check">✓ Vérification : L'accès est immédiatement désactivé sur votre boutique.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Guide préparé pour faciliter le diagnostic et la correction de votre thème Shopify.
+    </footer>
+  </div>
+</body>
+</html>
