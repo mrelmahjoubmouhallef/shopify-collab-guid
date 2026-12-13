@@ -3,18 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guide Collaborateur Shopify — Accès Thèmes</title>
+  <title>Guide Collaborateur Shopify — Accès Thème &amp; Fiches Produits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --text: #18202c;
-      --muted: #556070;
-      --accent: #008060;
-      --accent-soft: #e6f4f0;
-      --border: #e2e8f0;
-      --warn-bg: #fff9eb;
-      --warn-border: #f3c669;
+      --bg-canvas: #f6f4ef;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efece6;
+      --ink-primary: #15181e;
+      --ink-secondary: #4e5562;
+      --ink-muted: #757d8c;
+      --accent-navy: #1c2b3a;
+      --accent-gold: #a4834b;
+      --accent-gold-soft: rgba(164, 131, 75, 0.12);
+      --accent-emerald: #17664c;
+      --accent-emerald-soft: rgba(23, 102, 76, 0.10);
+      --border-hairline: #e4dfd5;
+      --border-strong: #d3cbbd;
+      --shadow-soft: 0 12px 32px rgba(21, 24, 30, 0.05);
+      --shadow-card: 0 4px 18px rgba(21, 24, 30, 0.035);
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -23,202 +39,503 @@
       padding: 0;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 32px 16px;
+    html {
+      scroll-behavior: smooth;
     }
 
-    .container {
-      max-width: 820px;
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 20px 72px;
+    }
+
+    .page-shell {
+      max-width: 920px;
       margin: 0 auto;
     }
 
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      margin-bottom: 20px;
+    /* Top Editorial Header */
+    .hero {
+      background: linear-gradient(145deg, #ffffff 0%, #fbf9f5 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 40px 42px 36px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 4px 12px;
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-navy), var(--accent-gold), var(--accent-navy));
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .badge-luxury {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(164, 131, 75, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+    }
+
+    .meta-tag {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
     }
 
     h1 {
-      font-size: 1.7rem;
-      margin-bottom: 8px;
-      letter-spacing: -0.02em;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 4.2vw, 2.95rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 1rem;
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+      max-width: 72ch;
+      margin-bottom: 26px;
     }
 
-    .notice {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
-      font-size: 0.95rem;
-    }
-
-    .steps {
+    .quick-nav {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-navy);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--accent-navy);
+      color: #ffffff;
+      border-color: var(--accent-navy);
+    }
+
+    /* Security Banner */
+    .security-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--accent-navy);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 32px;
+      display: flex;
       gap: 16px;
-    }
-
-    .step {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 24px;
-      display: flex;
-      gap: 18px;
       align-items: flex-start;
     }
 
-    .step-num {
+    .security-icon {
       flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(28, 43, 58, 0.08);
+      color: var(--accent-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .security-banner strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .security-banner p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Steps Stack */
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 32px 34px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .step-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .step-badge {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-navy);
+      color: #ffffff;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
-      margin-top: 2px;
+      box-shadow: 0 6px 14px rgba(28, 43, 58, 0.16);
     }
 
-    .step-content h2 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
+    .step-title-group {
+      flex: 1;
     }
 
-    .step-content p {
-      color: var(--muted);
-      margin-bottom: 8px;
+    .step-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 3px;
     }
 
-    .path {
-      display: inline-block;
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 6px;
+    .step-card h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.22;
+      color: var(--ink-primary);
+    }
+
+    .step-desc {
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+      padding-left: 60px;
+    }
+
+    .path-box {
+      margin-left: 60px;
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88rem;
-      color: var(--text);
-      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--accent-navy);
+      font-weight: 600;
     }
 
-    .check {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 500;
+    /* Luxury Screenshot Frame */
+    .visual-frame {
+      margin-left: 60px;
+      margin-bottom: 18px;
+      background: #faf9f6;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
     }
 
-    footer {
+    .frame-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: #f2efe9;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .frame-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .frame-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d4cdc0;
+    }
+
+    .visual-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .frame-caption {
+      padding: 11px 16px;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--border-hairline);
+      background: #ffffff;
+    }
+
+    .verify-line {
+      margin-left: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 36px;
+      padding: 24px 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
       text-align: center;
-      color: var(--muted);
+      color: var(--ink-muted);
       font-size: 0.88rem;
-      margin-top: 28px;
     }
 
-    @media (max-width: 600px) {
-      .step {
-        flex-direction: column;
-        gap: 12px;
+    .page-footer strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 20px 14px 48px;
       }
-      h1 {
-        font-size: 1.4rem;
+
+      .hero,
+      .step-card {
+        padding: 24px 20px;
+        border-radius: var(--radius-lg);
+      }
+
+      .step-desc,
+      .path-box,
+      .visual-frame,
+      .verify-line {
+        margin-left: 0;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">Guide Client • Shopify Collaborateur</span>
-      <h1>Comment m'accorder l'accès Collaborateur limité aux thèmes</h1>
-      <p class="subtitle">
-        Suivez ces étapes simples pour me permettre d'inspecter et de corriger votre thème Shopify en toute sécurité, sans partager votre mot de passe.
+  <div class="page-shell">
+    <header class="hero">
+      <div class="eyebrow-row">
+        <span class="badge-luxury">Protocole Collaborateur • Édition Atelier</span>
+        <span class="meta-tag">Diagnostic &amp; Correction Thème Shopify</span>
+      </div>
+      <h1>Accorder l'accès Collaborateur limité à la boutique en ligne</h1>
+      <p class="hero-lead">
+        Suivez ces étapes claires afin de m'autoriser à inspecter et corriger l'affichage de vos pages produits (<em>fiches produits</em>) sur votre thème Shopify en toute sécurité, sans jamais partager votre mot de passe.
       </p>
+      <nav class="quick-nav" aria-label="Navigation des étapes">
+        <a class="nav-pill" href="#etape-1">01. URL &amp; Code</a>
+        <a class="nav-pill" href="#etape-2">02. Demande En attente</a>
+        <a class="nav-pill" href="#etape-3">03. Rôle &amp; Acceptation</a>
+        <a class="nav-pill" href="#etape-4">04. Statut Actif &amp; Révocation</a>
+      </nav>
     </header>
 
-    <div class="notice">
-      <strong>Sécurité &amp; confidentialité :</strong> Ne partagez jamais votre mot de passe. Un accès collaborateur limité aux thèmes permet d'intervenir uniquement sur l'interface/le thème de votre boutique, et vous pouvez révoquer l'accès à tout moment.
-    </div>
+    <aside class="security-banner" aria-label="Sécurité et confidentialité">
+      <div class="security-icon" aria-hidden="true">✦</div>
+      <div>
+        <strong>Sécurité, confidentialité &amp; contrôle total</strong>
+        <p>
+          Ne communiquez jamais votre mot de passe. L'accès collaborateur est limité au périmètre attribué (ex. <em>Éditeur de la boutique en ligne</em>) et vous pouvez suspendre ou supprimer cet accès à tout moment.
+        </p>
+      </div>
+    </aside>
 
-    <main class="steps">
-      <section class="step">
-        <div class="step-num">1</div>
-        <div class="step-content">
-          <h2>Me communiquer l'adresse de votre boutique</h2>
-          <p>
-            Envoyez-moi l'URL de votre boutique au format <strong>.myshopify.com</strong> (ainsi que le lien de la page produit concernée et votre code de demande collaborateur si votre boutique en utilise un).
-          </p>
-          <span class="path">Exemple : votre-boutique.myshopify.com</span>
-          <div class="check">✓ Vérification : Je peux alors envoyer la demande d'accès collaborateur vers votre boutique.</div>
+    <main class="steps-stack">
+      <!-- Étape 1 -->
+      <section class="step-card" id="etape-1">
+        <div class="step-header">
+          <div class="step-badge">1</div>
+          <div class="step-title-group">
+            <div class="step-kicker">Étape 01 • Préparation</div>
+            <h2>Transmettre l'adresse .myshopify.com et le code collaborateur à 4 chiffres</h2>
+          </div>
         </div>
+        <p class="step-desc">
+          Envoyez-moi l'URL de votre boutique au format <strong>.myshopify.com</strong> ainsi que le lien d'une page produit concernée. Si votre boutique exige un code collaborateur, ouvrez <strong>Paramètres &gt; Utilisateurs &gt; Sécurité</strong>, repérez le code à 4 chiffres sous <strong>Collaborateurs</strong> (ou cliquez sur <em>Générer un nouveau code</em> si besoin) et partagez-le afin que je puisse vous envoyer la demande.
+        </p>
+        <div class="path-box">Admin Shopify &gt; Paramètres &gt; Utilisateurs &gt; Sécurité &gt; Collaborateurs</div>
+
+        <figure class="visual-frame">
+          <div class="frame-topbar">
+            <div class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>images/step2-securite-code.png</span>
+          </div>
+          <img
+            src="images/step2-securite-code.png"
+            alt="Vue Utilisateurs / Sécurité dans Shopify affichant le code collaborateur à 4 chiffres et le bouton Générer un nouveau code"
+          />
+          <figcaption class="frame-caption">
+            Emplacement du code collaborateur à 4 chiffres dans <strong>Paramètres &gt; Utilisateurs &gt; Sécurité</strong> pour recevoir une demande d'accès.
+          </figcaption>
+        </figure>
+
+        <div class="verify-line">✓ Vérification : L'URL .myshopify.com et le code à 4 chiffres sont prêts pour l'envoi de la demande.</div>
       </section>
 
-      <section class="step">
-        <div class="step-num">2</div>
-        <div class="step-content">
-          <h2>Ouvrir les paramètres Utilisateurs dans votre admin Shopify</h2>
-          <p>
-            Connectez-vous à l'administration de votre boutique Shopify, cliquez en bas à gauche sur <strong>Paramètres</strong>, puis ouvrez la section <strong>Utilisateurs</strong>.
-          </p>
-          <span class="path">Admin Shopify &gt; Paramètres &gt; Utilisateurs</span>
-          <div class="check">✓ Vérification : Vous voyez la liste des membres, collaborateurs et demandes d'accès.</div>
+      <!-- Étape 2 -->
+      <section class="step-card" id="etape-2">
+        <div class="step-header">
+          <div class="step-badge">2</div>
+          <div class="step-title-group">
+            <div class="step-kicker">Étape 02 • Réception</div>
+            <h2>Repérer la demande au statut « En attente » dans Utilisateurs</h2>
+          </div>
         </div>
+        <p class="step-desc">
+          Une fois la demande envoyée, connectez-vous à votre administration Shopify, cliquez en bas à gauche sur <strong>Paramètres</strong>, puis ouvrez <strong>Utilisateurs</strong>. Repérez la ligne du collaborateur affichant le statut <strong>En attente</strong> et cliquez dessus pour ouvrir sa fiche détaillée.
+        </p>
+        <div class="path-box">Admin Shopify &gt; Paramètres &gt; Utilisateurs &gt; Statut : En attente</div>
+
+        <figure class="visual-frame">
+          <div class="frame-topbar">
+            <div class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>images/step3-demande-en-attente.png</span>
+          </div>
+          <img
+            src="images/step3-demande-en-attente.png"
+            alt="Liste Utilisateurs dans Paramètres affichant une demande collaborateur au statut En attente"
+          />
+          <figcaption class="frame-caption">
+            Sélectionnez la ligne marquée <strong>En attente</strong> dans <strong>Paramètres &gt; Utilisateurs</strong> pour consulter les détails de la demande.
+          </figcaption>
+        </figure>
+
+        <div class="verify-line">✓ Vérification : La fiche détaillée du collaborateur s'ouvre avec les boutons d'action en haut à droite.</div>
       </section>
 
-      <section class="step">
-        <div class="step-num">3</div>
-        <div class="step-content">
-          <h2>Accepter la demande et limiter l'accès aux thèmes</h2>
-          <p>
-            Sélectionnez ma demande d'accès collaborateur, cochez uniquement les autorisations nécessaires pour la <strong>Boutique en ligne / Thèmes</strong> (sans accès inutile aux données sensibles ou à la facturation), puis validez.
-          </p>
-          <span class="path">Boutique en ligne / Thèmes uniquement &gt; Approuver la demande</span>
-          <div class="check">✓ Vérification : Mon compte collaborateur apparaît comme actif et je peux démarrer le diagnostic sur le thème.</div>
+      <!-- Étape 3 -->
+      <section class="step-card" id="etape-3">
+        <div class="step-header">
+          <div class="step-badge">3</div>
+          <div class="step-title-group">
+            <div class="step-kicker">Étape 03 • Autorisation</div>
+            <h2>Vérifier le rôle boutique et cliquer sur « Accepter la requête »</h2>
+          </div>
         </div>
+        <p class="step-desc">
+          Vérifiez les informations du collaborateur ainsi que la section <strong>Rôles sur la boutique</strong> afin de vous assurer que le rôle nécessaire à l'intervention sur le thème (par exemple <strong>Éditeur de la boutique en ligne</strong>) est bien attribué (ou utilisez <em>Attribuer un rôle</em> si nécessaire), puis cliquez sur <strong>Accepter la requête</strong> en haut à droite.
+        </p>
+        <div class="path-box">Rôle : Éditeur de la boutique en ligne &gt; Accepter la requête</div>
+
+        <figure class="visual-frame">
+          <div class="frame-topbar">
+            <div class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>images/step4-accepter-requete.png</span>
+          </div>
+          <img
+            src="images/step4-accepter-requete.png"
+            alt="Fiche détaillée du collaborateur avec les rôles attribués et le bouton Accepter la requête"
+          />
+          <figcaption class="frame-caption">
+            Vérification des rôles attribués sur la boutique puis validation via <strong>Accepter la requête</strong>.
+          </figcaption>
+        </figure>
+
+        <div class="verify-line">✓ Vérification : La demande est approuvée et l'intervention sur le thème peut démarrer.</div>
       </section>
 
-      <section class="step">
-        <div class="step-num">4</div>
-        <div class="step-content">
-          <h2>Révoquer l'accès une fois la prestation terminée</h2>
-          <p>
-            Une fois le bug corrigé et la commande livrée, vous pouvez conserver ou retirer l'accès collaborateur à tout moment depuis la fiche utilisateur.
-          </p>
-          <span class="path">Paramètres &gt; Utilisateurs &gt; Sélectionner le collaborateur &gt; Supprimer / Révoquer</span>
-          <div class="check">✓ Vérification : L'accès est immédiatement désactivé sur votre boutique.</div>
+      <!-- Étape 4 -->
+      <section class="step-card" id="etape-4">
+        <div class="step-header">
+          <div class="step-badge">4</div>
+          <div class="step-title-group">
+            <div class="step-kicker">Étape 04 • Suivi &amp; Clôture</div>
+            <h2>Confirmer le statut « Actif » puis révoquer l'accès après livraison</h2>
+          </div>
         </div>
+        <p class="step-desc">
+          De retour dans <strong>Paramètres &gt; Utilisateurs</strong>, vérifiez que le compte collaborateur apparaît bien au statut <strong>Actif</strong> avec son rôle associé. Une fois les corrections effectuées et la commande validée, vous pouvez à tout moment sélectionner l'utilisateur dans cette même liste pour <strong>Suspendre</strong> ou <strong>Supprimer</strong> son accès.
+        </p>
+        <div class="path-box">Paramètres &gt; Utilisateurs &gt; Statut : Actif (ou Supprimer en fin de mission)</div>
+
+        <figure class="visual-frame">
+          <div class="frame-topbar">
+            <div class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>images/step3-utilisateurs.png</span>
+          </div>
+          <img
+            src="images/step3-utilisateurs.png"
+            alt="Liste Utilisateurs montrant le compte collaborateur au statut Actif et les options Suspendre, Réactiver et Supprimer"
+          />
+          <figcaption class="frame-caption">
+            Suivi du statut <strong>Actif</strong> dans <strong>Paramètres &gt; Utilisateurs</strong> et gestion des accès à tout moment.
+          </figcaption>
+        </figure>
+
+        <div class="verify-line">✓ Vérification : L'accès est actif pendant l'intervention et peut être retiré dès la fin de la prestation.</div>
       </section>
     </main>
 
-    <footer>
-      Guide préparé pour faciliter le diagnostic et la correction de votre thème Shopify.
+    <footer class="page-footer">
+      <strong>Guide Collaborateur Shopify</strong> • Conçu pour faciliter l'accès sécurisé au thème et le diagnostic des pages produits.
     </footer>
   </div>
 </body>
